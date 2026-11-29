@@ -1,0 +1,34 @@
+[
+  {
+    "bookSourceName": "nhentai",
+    "bookSourceType": 2,
+    "bookSourceUrl": "https://nhentai.net",
+    "customOrder": 5,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": true,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; U; Android 13; zh-Hans-CN; PFJM10 Build/TP1A.220905.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/100.0.4896.58 Quark/6.13.6.581 Mobile Safari/537.36\"}",
+    "lastUpdateTime": 1743860601025,
+    "respondTime": 180000,
+    "ruleBookInfo": {},
+    "ruleContent": {
+      "content": ".thumb-container@img@data-src@js:\nresult.split(\"\\n\").map(x=>'<img src=\"'+x+'\">').join(\"\\n\")",
+      "imageStyle": "FULL"
+    },
+    "ruleExplore": {},
+    "ruleSearch": {
+      "bookList": ".gallery@a",
+      "bookUrl": "href",
+      "coverUrl": "img@data-src",
+      "name": ".caption@text"
+    },
+    "ruleToc": {
+      "chapterList": "#info@h1",
+      "chapterName": "text",
+      "chapterUrl": ""
+    },
+    "searchUrl": "https://nhentai.net/search/?q={{key}}&page={{page}}",
+    "weight": 0,
+    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（2025-04 版），Dialen 2026-11-29 抽取单源；原 bookSourceType=0，正文为图片形态，抽取时改 2 适配红笺漫画通道。nhentai.net 对机房出口有 Cloudflare 挑战，沙盒/VPS 均被拦，未实测，真机待验。"
+  }
+]

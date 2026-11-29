@@ -1,0 +1,56 @@
+[
+  {
+    "bookSourceComment": "与 E-Hentai 同一规则（源自 GitHub mumuceo/file01 合集，2023-08 版），仅把源地址换为里站 exhentai.org。里站必须登录：未登录访问只会返回空白（Sad Panda），需先在红笺里给该源填入自己 exhentai 账号的 Cookie 才能用；规则本身已在表站全链实测通过，里站因无账号未实测。",
+    "bookSourceGroup": "🔞名站,自制,🎨",
+    "bookSourceName": "ExHentai",
+    "bookSourceType": 2,
+    "bookSourceUrl": "https://exhentai.org",
+    "customOrder": 115,
+    "enabled": true,
+    "enabledCookieJar": false,
+    "enabledExplore": true,
+    "exploreUrl": "[{'title':'首页','url':'/','style':{layout_flexGrow:1,layout_flexBasisPercent:0.4}},\n{'title':'流行','url':'/popular','style':{layout_flexGrow:1,layout_flexBasisPercent:0.4}},\n{'title':'总排行','url':'/toplist.php?tl=11&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'上年排行','url':'/toplist.php?tl=12&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'上月排行','url':'/toplist.php?tl=13&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'昨日排行','url':'/toplist.php?tl=15&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}}]",
+    "header": "",
+    "lastUpdateTime": 1692347127882,
+    "loginUrl": "",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+      "coverUrl": "",
+      "tocUrl": ""
+    },
+    "ruleContent": {
+      "content": "id.i3@a@img@html",
+      "imageStyle": "full"
+    },
+    "ruleExplore": {
+      "author": "",
+      "bookList": "table@tr!0",
+      "bookUrl": ".gl3c@a@href",
+      "coverUrl": "img.0@data-src||img.0@src",
+      "intro": ".gl3c@div.0@text",
+      "kind": ".gl3c@div.1@div@textNodes",
+      "lastChapter": ".gl2c@div.6@text",
+      "name": ".gl3c@div.0@text",
+      "wordCount": ".gl4c@div.1@text"
+    },
+    "ruleReview": {},
+    "ruleSearch": {
+      "bookList": "table@tr!0",
+      "bookUrl": ".gl3c@a@href",
+      "checkKeyWord": "重考生",
+      "coverUrl": "img.0@data-src||img.0@src",
+      "intro": ".gl3c@div.0@text",
+      "kind": ".gl3c@div.1@div@textNodes",
+      "name": ".gl3c@div.0@text",
+      "wordCount": ".gl4c@div.1@text"
+    },
+    "ruleToc": {
+      "chapterList": "id.gdt@a",
+      "chapterName": "img@alt",
+      "chapterUrl": "href",
+      "nextTocUrl": ".ptb@a.-1@href"
+    },
+    "searchUrl": "/?f_search={{key}}",
+    "weight": 0
+  }
+]
