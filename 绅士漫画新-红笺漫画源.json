@@ -1,0 +1,42 @@
+[
+{
+"bookSourceGroup": "漫画",
+"bookSourceName": "绅士漫画新",
+"bookSourceComment": "v9-github参考-20261129",
+"bookSourceType": 2,
+"bookSourceUrl": "https://www.wn10.cfd/",
+"enabled": true,
+"enabledExplore": true,
+"header": "{\"User-Agent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36 Edg/132.0.2957.129\", \"Referer\": \"https://www.wn10.cfd/\", \"Cookie\": \"sr_pref=asc|list\"}",
+"ruleBookInfo": {
+"coverUrl": "//div[contains(@class,'pic_box')]//img/@src##^//+##https:// || //div[contains(@class,'uwthumb')]//img/@src##^//+##https://",
+"kind": "//a[contains(@href,'albums-index-tag')]/text()",
+"name": "//h2/text()",
+"tocUrl": "baseUrl"
+},
+"ruleContent": {
+"content": "@js:\nvar Q=String.fromCharCode(34),NL=String.fromCharCode(10),SQ=String.fromCharCode(39),BS=String.fromCharCode(92);\nfunction grab(s){var i=s.indexOf('page_url');if(i<0)return[];var b=s.indexOf('[',i);if(b<0)return[];var e=s.indexOf(']',b);if(e<b)return[];var a=s.substring(b+1,e).split(','),r=[];for(var k=0;k<a.length;k++){var x=a[k].split(BS).join('').split(Q).join('').split(SQ).join('').replace(/^[ ]+|[ ]+$/g,'');if(x.length>5)r.push(x);}return r;}\nvar d=String(result||''),ps=grab(d);\nif(!ps.length){var m=String(baseUrl||'').match(/aid-([0-9]+)/);if(m){var q1=String(baseUrl||'').split('/');ps=grab(String(java.ajax(q1[0]+'//'+q1[2]+'/photos-item-aid-'+m[1]+'.html')||''));}}\nif(!ps.length)throw new Error('正文解析失败:未取到图片列表');\nvar o=[];\nfor(var n=0;n<ps.length;n++){var p=ps[n];if(p.indexOf('//')===0)p='https:'+p;o.push('<img src='+Q+p+Q+'>');}\nresult=o.join(NL);\nresult;",
+"imageStyle": "FULL"
+},
+"ruleSearch": {
+"bookList": "//div[contains(@class,'gallary_wrap')]//li[.//a[contains(@href,'photos-index')]]",
+"bookUrl": "//a/@href",
+"coverUrl": "//img/@src",
+"name": "//a/@title"
+},
+"ruleToc": {
+"chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar base = String(baseUrl || \"\");\nvar mBase = base.match(/^https?:\\/\\/[^\\/]+/i);\nvar domain = mBase ? mBase[0] : \"\";\nif (!domain) {\n    try {\n        if (typeof source !== \"undefined\" && source) {\n            domain = String(source.getBookSourceUrl() || \"\").replace(/\\/+$/, \"\");\n        }\n    } catch (e) { domain = \"\"; }\n}\nvar aRegex = /<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi;\nvar seen = {};\nvar m;\nwhile ((m = aRegex.exec(raw)) !== null) {\n    var attrs = m[1];\n    if (/id=\"reader-btn\"/i.test(attrs)) continue;\n    if (/class=\"[^\"]*dv-btn-read/i.test(attrs)) continue;\n    var hrefM = attrs.match(/href=\"([^\"]*photos-slide-aid-(\\d+)[^\"]*)\"/i);\n    if (!hrefM) continue;\n    var chAid = hrefM[2];\n    if (seen[chAid]) continue;\n    var name = m[2].replace(/<[^>]+>/g, \"\").replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\n    if (!name) {\n        var titleM = attrs.match(/title=\"([^\"]*)\"/i);\n        if (titleM) name = titleM[1].replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\n    }\n    if (!name) continue;\n    seen[chAid] = true;\n    list.push({title: name, url: domain + \"/photos-item-aid-\" + chAid + \".html\"});\n}\nif (list.length === 0) {\n    var aidM = base.match(/aid-(\\d+)/);\n    var aid = aidM ? aidM[1] : \"\";\n    if (!aid) {\n        var ms = raw.match(/photos-(?:index|item|slide)-aid-(\\d+)/);\n        if (ms) aid = ms[1];\n    }\n    if (aid) {\n        var sizeM = raw.match(/(?:頁數|章節)[：:]\\s*([^<;\\n]+)/);\n        var size = sizeM ? (\"〔\" + sizeM[1].replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\") + \"〕\") : \"\";\n        list.push({title: \"全一話 \" + size, url: domain + \"/photos-item-aid-\" + aid + \".html\"});\n    }\n}\nresult = list;\nresult;\n</js>",
+"chapterName": "title",
+"chapterUrl": "url",
+"nextTocUrl": "<js>\nvar h = String(result || src || \"\");\nif (!/photos-slide-aid-\\d+-sid-/i.test(h)) {\n    result = \"\";\n} else {\n    var m = h.match(/<div[^>]*class=\"[^\"]*paginator[^\"]*\"[\\s\\S]*?<span[^>]*class=\"[^\"]*next[^\"]*\"[^>]*>\\s*<a[^>]*href=\"([^\"]+)\"/i);\n    result = m ? m[1] : \"\";\n}\nresult;\n</js>"
+},
+"searchUrl": "https://www.wn10.cfd/search/?q={{key}}&f=_all&s=create_time_DESC&p={{page}}",
+"exploreUrl": "[{\"title\": \"最新更新\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"收藏排行\", \"url\": \"https://www.wn10.cfd/albums-favorite_ranking-page-{{page}}-type-week.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"同人誌\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-5.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"同人誌·漢化\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-1.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"同人誌·日語\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-12.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"同人誌·English\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-16.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"單行本\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-6.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"單行本·漢化\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-9.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"單行本·日語\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-13.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"單行本·English\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-17.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"雜誌&短篇\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-7.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"雜誌·漢化\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-10.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"雜誌·日語\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-14.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"雜誌·English\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-18.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"CG畫集\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-2.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"AI圖集\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-37.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"3D漫畫\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-22.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}, {\"title\": \"Cosplay\", \"url\": \"https://www.wn10.cfd/albums-index-page-{{page}}-cate-3.html\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}]",
+"ruleExplore": {
+"bookList": "//div[contains(@class,'gallary_wrap')]//li[.//a[contains(@href,'photos-index')]]",
+"bookUrl": "//a/@href",
+"coverUrl": "//img/@src",
+"name": "//a/@title"
+}
+}
+]
