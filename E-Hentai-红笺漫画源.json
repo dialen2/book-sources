@@ -1,6 +1,6 @@
 [
   {
-    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（原名「🎨🚀E-Hentai⚠️看注释」，2023-08 版），Dialen 抽取单源并改名。v2（2026-11-29）：目录改 <js> 正则扫画廊页 viewer 链接返回 {title,url}（原 CSS 目录在红笺未命中），分页由 <js> 解析 .ptb；正文取 viewer 页 #i3 主图。表站免登录，沙盒已全链实测（搜索/目录/正文）。",
+    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（原名「🎨🚀E-Hentai⚠️看注释」，2023-08 版），Dialen 抽取单源并改名。v3-单章全图-20261129：整本一个章节（章节指向画廊页），正文 <js> 逐页抓全部 viewer 页主图合并为 <img> 列表一次返回，可连续滚动看完（v2 每图一章在红笺阅读器里只能看一页，已弃）。MPV 页游客回 eeenope 不可用，故走逐页抓取路线。表站免登录，沙盒已全链实测（搜索/单章目录/正文图数与 Length 一致）。",
     "bookSourceGroup": "🔞名站,自制,🎨",
     "bookSourceName": "E-Hentai",
     "bookSourceType": 2,
@@ -19,7 +19,7 @@
       "tocUrl": ""
     },
     "ruleContent": {
-      "content": "id.i3@a@img@html",
+      "content": "<js>\nvar html = String(result || src || \"\");\nvar gurl = \"\";\nvar bM = String(baseUrl || \"\").match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\nif (bM) gurl = bM[0];\nif (!gurl) {\n    var vM0 = html.match(/\\/s\\/[0-9a-f]+\\/(\\d+)-\\d+/i);\n    if (vM0) {\n        var pM0 = html.match(new RegExp(\"href=\\\"(https://e-hentai\\\\.org/g/\" + vM0[1] + \"/[0-9a-f]+/)\\\"\", \"i\"));\n        if (pM0) gurl = pM0[1];\n    }\n}\nvar seen = {};\nvar pages = [];\nfunction collect(h) {\n    var re = /<a\\b[^>]*href=\"(https:\\/\\/e-hentai\\.org\\/s\\/[0-9a-f]+\\/(\\d+)-(\\d+))\"/gi;\n    var m;\n    var added = 0;\n    while ((m = re.exec(h)) !== null) {\n        if (!seen[m[1]]) {\n            seen[m[1]] = true;\n            pages.push({u: m[1], n: parseInt(m[3], 10)});\n            added++;\n        }\n    }\n    return added;\n}\ncollect(html);\nif (gurl) {\n    for (var p = 1; p < 100; p++) {\n        var h2 = \"\";\n        try { h2 = String(java.ajax(gurl + \"?p=\" + p) || \"\"); } catch (e) { break; }\n        if (!h2) break;\n        if (collect(h2) === 0) break;\n    }\n}\npages.sort(function (a, b) { return a.n - b.n; });\nvar out = [];\nfor (var i = 0; i < pages.length; i++) {\n    var vh = \"\";\n    try { vh = String(java.ajax(pages[i].u) || \"\"); } catch (e) { vh = \"\"; }\n    if (!vh) continue;\n    var im = vh.match(/<div id=\"i3\">[\\s\\S]*?<img[^>]*src=\"([^\"]+)\"/i) || vh.match(/<img[^>]*id=\"img\"[^>]*src=\"([^\"]+)\"/i);\n    if (im) out.push(\"<img src=\\\"\" + im[1] + \"\\\">\");\n}\nresult = out.join(\"\\n\");\nresult;\n</js>",
       "imageStyle": "FULL"
     },
     "ruleExplore": {
@@ -45,10 +45,10 @@
       "wordCount": ".gl4c@div.1@text"
     },
     "ruleToc": {
-      "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar aRegex = /<a\\b[^>]*href=\"(https:\\/\\/e-hentai\\.org\\/s\\/[0-9a-f]+\\/\\d+-\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\nvar seen = {};\nvar m;\nwhile ((m = aRegex.exec(raw)) !== null) {\n    var url = m[1];\n    if (seen[url]) continue;\n    seen[url] = true;\n    var inner = m[2] || \"\";\n    var name = \"\";\n    var tM = inner.match(/title=\"Page\\s+\\d+:\\s*([^\"]+)\"/i);\n    if (tM) name = tM[1];\n    if (!name) {\n        var nM = url.match(/-(\\d+)$/);\n        name = nM ? (\"Page \" + nM[1]) : url;\n    }\n    list.push({title: name, url: url});\n}\nresult = list;\nresult;\n</js>",
+      "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar title = \"\";\nvar tM = raw.match(/<h1 id=\"gn\">([\\s\\S]*?)<\\/h1>/i);\nif (tM) title = tM[1].replace(/<[^>]+>/g, \"\").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\nif (!title) title = \"全一话\";\nvar gurl = \"\";\nvar bM = String(baseUrl || \"\").match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\nif (bM) gurl = bM[0];\nif (!gurl && typeof book !== \"undefined\" && book && book.bookUrl) {\n    var kM = String(book.bookUrl).match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\n    if (kM) gurl = kM[0];\n}\nif (!gurl) {\n    var vM = raw.match(/\\/s\\/[0-9a-f]+\\/(\\d+)-\\d+/i);\n    if (vM) {\n        var pM = raw.match(new RegExp(\"href=\\\"(https://e-hentai\\\\.org/g/\" + vM[1] + \"/[0-9a-f]+/)\\\"\", \"i\"));\n        if (pM) gurl = pM[1];\n    }\n}\nif (gurl) list.push({title: title, url: gurl});\nresult = list;\nresult;\n</js>",
       "chapterName": "title",
       "chapterUrl": "url",
-      "nextTocUrl": "<js>\nvar h = String(result || src || \"\");\nvar nextUrl = \"\";\nvar ptbM = h.match(/class=\"ptb\"[\\s\\S]*?<\\/table>/i);\nif (ptbM) {\n    var seg = ptbM[0];\n    var aRe = /<a[^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n    var mm;\n    while ((mm = aRe.exec(seg)) !== null) {\n        var txt = mm[2].replace(/<[^>]+>/g, \"\").replace(/\\s+/g, \"\");\n        if (txt === \"&gt;\" || txt === \">\") { nextUrl = mm[1]; break; }\n    }\n}\nresult = nextUrl;\nresult;\n</js>"
+      "nextTocUrl": ""
     },
     "searchUrl": "/?f_search={{key}}",
     "weight": 0
