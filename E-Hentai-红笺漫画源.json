@@ -1,6 +1,6 @@
 [
   {
-    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（原名「🎨🚀E-Hentai⚠️看注释」，2023-08 版），Dialen 2026-11-29 抽取单源并改名；表站免登录，沙盒已全链实测（搜索/目录/正文）。",
+    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（原名「🎨🚀E-Hentai⚠️看注释」，2023-08 版），Dialen 抽取单源并改名。v2（2026-11-29）：目录改 <js> 正则扫画廊页 viewer 链接返回 {title,url}（原 CSS 目录在红笺未命中），分页由 <js> 解析 .ptb；正文取 viewer 页 #i3 主图。表站免登录，沙盒已全链实测（搜索/目录/正文）。",
     "bookSourceGroup": "🔞名站,自制,🎨",
     "bookSourceName": "E-Hentai",
     "bookSourceType": 2,
@@ -11,7 +11,7 @@
     "enabledExplore": true,
     "exploreUrl": "[{'title':'首页','url':'/','style':{layout_flexGrow:1,layout_flexBasisPercent:0.4}},\n{'title':'流行','url':'/popular','style':{layout_flexGrow:1,layout_flexBasisPercent:0.4}},\n{'title':'总排行','url':'/toplist.php?tl=11&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'上年排行','url':'/toplist.php?tl=12&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'上月排行','url':'/toplist.php?tl=13&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'昨日排行','url':'/toplist.php?tl=15&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}}]",
     "header": "",
-    "lastUpdateTime": 1692347127882,
+    "lastUpdateTime": 1795930800278,
     "loginUrl": "",
     "respondTime": 180000,
     "ruleBookInfo": {
@@ -20,7 +20,7 @@
     },
     "ruleContent": {
       "content": "id.i3@a@img@html",
-      "imageStyle": "full"
+      "imageStyle": "FULL"
     },
     "ruleExplore": {
       "author": "",
@@ -45,10 +45,10 @@
       "wordCount": ".gl4c@div.1@text"
     },
     "ruleToc": {
-      "chapterList": "id.gdt@a",
-      "chapterName": "img@alt",
-      "chapterUrl": "href",
-      "nextTocUrl": ".ptb@a.-1@href"
+      "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar aRegex = /<a\\b[^>]*href=\"(https:\\/\\/e-hentai\\.org\\/s\\/[0-9a-f]+\\/\\d+-\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\nvar seen = {};\nvar m;\nwhile ((m = aRegex.exec(raw)) !== null) {\n    var url = m[1];\n    if (seen[url]) continue;\n    seen[url] = true;\n    var inner = m[2] || \"\";\n    var name = \"\";\n    var tM = inner.match(/title=\"Page\\s+\\d+:\\s*([^\"]+)\"/i);\n    if (tM) name = tM[1];\n    if (!name) {\n        var nM = url.match(/-(\\d+)$/);\n        name = nM ? (\"Page \" + nM[1]) : url;\n    }\n    list.push({title: name, url: url});\n}\nresult = list;\nresult;\n</js>",
+      "chapterName": "title",
+      "chapterUrl": "url",
+      "nextTocUrl": "<js>\nvar h = String(result || src || \"\");\nvar nextUrl = \"\";\nvar ptbM = h.match(/class=\"ptb\"[\\s\\S]*?<\\/table>/i);\nif (ptbM) {\n    var seg = ptbM[0];\n    var aRe = /<a[^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n    var mm;\n    while ((mm = aRe.exec(seg)) !== null) {\n        var txt = mm[2].replace(/<[^>]+>/g, \"\").replace(/\\s+/g, \"\");\n        if (txt === \"&gt;\" || txt === \">\") { nextUrl = mm[1]; break; }\n    }\n}\nresult = nextUrl;\nresult;\n</js>"
     },
     "searchUrl": "/?f_search={{key}}",
     "weight": 0
