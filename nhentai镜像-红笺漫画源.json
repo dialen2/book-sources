@@ -10,12 +10,14 @@
     "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; U; Android 13; zh-Hans-CN; PFJM10 Build/TP1A.220905.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/100.0.4896.58 Quark/6.13.6.581 Mobile Safari/537.36\"}",
     "lastUpdateTime": 1795930920996,
     "respondTime": 180000,
-    "ruleBookInfo": {},
+    "ruleBookInfo": {
+      "tocUrl": "baseUrl"
+    },
     "ruleContent": {
       "content": "#thumbs_append@img@data-src@js:\nresult.split(\"\\n\").map(x=>'<img src=\"'+x+'\">').join(\"\\n\")",
       "imageStyle": "FULL"
     },
-    "exploreUrl": "https://nhentai.xxx/",
+    "exploreUrl": "[{\"title\": \"最新更新\", \"url\": \"https://nhentai.xxx/?page={{page}}\", \"style\": {\"layout_flexGrow\": 1, \"layout_flexBasisPercent\": 1}}]",
     "ruleExplore": {
       "bookList": ".gallery_item@a",
       "bookUrl": "href",
@@ -29,12 +31,13 @@
       "name": ".caption@text"
     },
     "ruleToc": {
-      "chapterList": ".gallery_top@h1.0",
-      "chapterName": "text",
-      "chapterUrl": ""
+      "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar base = String(baseUrl || \"\");\nvar title = \"\";\nvar seg = raw.match(/gallery_top[\\s\\S]*?<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);\nif (seg) { title = seg[1].replace(/<[^>]+>/g, \"\").replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\"); }\nif (!title) { title = \"全一話\"; }\nif (base) { list.push({title: title, url: base}); }\nresult = list;\nresult;\n</js>",
+      "chapterName": "title",
+      "chapterUrl": "url"
     },
-    "searchUrl": "https://nhentai.xxx/search/?q={{key}}&page={{page}}",
+    "searchUrl": "https://nhentai.xxx/search/?key={{key}}&page={{page}}",
     "weight": 0,
-    "bookSourceComment": "Dialen 2026-11-29 由 nhentai.net 版（源自 GitHub mumuceo/file01 合集）改版式适配镜像 nhentai.xxx：搜索容器是 .gallery_item（非 .gallery）、详情页无 #info/.thumb-container，目录取 .gallery_top 的 h1、正文图单在 #thumbs_append。沙盒全链实测通过（搜索/详情/正文，图可实拉解码），本站沙盒出口无 Cloudflare 挑战。正文取画廊页缩略图（与原社区源同一设计）；viewer 页有全图（N.webp），本版未用。"
+    "bookSourceComment": "Dialen v2-20261129：nhentai.xxx 镜像版。v2 改动——①搜索参数 q→key（q 是无效参数、返回全站 68 万条未过滤列表，key 才是站内真实参数）；②发现 exploreUrl 改 JSON 分类数组形态（与真机验通的污漫/绅士同形态，原纯字符串形态红笺可能不解析）；③补 bookSourceGroup=漫画；④目录改 <js> 单章形态（原 chapterUrl 为空字符串、红笺未验形态），ruleBookInfo 补 tocUrl=baseUrl。UA/TLS/列表选择器三层已实测排除（六种 UA 内容一致、证书链与 e-hentai 逐字同构、规则在首页/搜索页全命中）。正文取详情页 #thumbs_append 缩略图，静态页仅含前 10 页，其余靠站方会话绑定的 POST 加载、规则流不可复刻，长画廊正文暂只有前 10 页。",
+    "bookSourceGroup": "漫画"
   }
 ]
