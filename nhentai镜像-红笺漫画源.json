@@ -8,7 +8,7 @@
   "enabledCookieJar": true,
   "enabledExplore": true,
   "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; U; Android 13; zh-Hans-CN; PFJM10 Build/TP1A.220905.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/100.0.4896.58 Quark/6.13.6.581 Mobile Safari/537.36\"}",
-  "lastUpdateTime": 1795932557065,
+  "lastUpdateTime": 1795933438746,
   "respondTime": 180000,
   "ruleBookInfo": {
    "tocUrl": "baseUrl"
@@ -31,13 +31,13 @@
    "name": ".caption@text"
   },
   "ruleToc": {
-   "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar base = String(baseUrl || \"\");\nvar mBase = base.match(/^https?:\\/\\/[^\\/]+/i);\nvar domain = mBase ? mBase[0] : \"\";\nif (!domain) {\n    try {\n        if (typeof source !== \"undefined\" && source) {\n            domain = String(source.getBookSourceUrl() || \"\").replace(/\\/+$/, \"\");\n        }\n    } catch (e) { domain = \"\"; }\n}\nvar url = \"\";\nif (/^https?:\\/\\/[^\\/]+\\/g\\/\\d+\\//i.test(base)) {\n    url = base.replace(/\\/?$/, \"/\");\n} else {\n    var gM = raw.match(/gallery_top[\\s\\S]*?href=\"\\/g\\/(\\d+)\\//i) || base.match(/\\/g\\/(\\d+)\\//) || raw.match(/href=\"\\/g\\/(\\d+)\\//i);\n    if (gM && domain) {\n        url = domain + \"/g/\" + gM[1] + \"/\";\n    } else if (/^https?:\\/\\//i.test(base)) {\n        url = base;\n    }\n}\nvar title = \"\";\nvar seg = raw.match(/gallery_top[\\s\\S]*?<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);\nif (seg) { title = seg[1].replace(/<[^>]+>/g, \"\").replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\"); }\nif (!title) {\n    var tM = raw.match(/<title>([\\s\\S]*?)<\\/title>/i);\n    if (tM) { title = tM[1].replace(/<[^>]+>/g, \"\").replace(/&raquo;/g, \" \").replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\").replace(/\\s+nhentai\\s*$/i, \"\"); }\n}\nif (!title) { title = \"全一話\"; }\nif (url) { list.push({title: title, url: url}); }\nresult = list;\nresult;\n</js>",
+   "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar base = String(baseUrl || \"\");\nvar mBase = base.match(/^https?:\\/\\/[^\\/]+/i);\nvar domain = mBase ? mBase[0] : \"\";\nif (!domain) {\n    try {\n        if (typeof source !== \"undefined\" && source) {\n            domain = String(source.getBookSourceUrl() || \"\").replace(/\\/+$/, \"\");\n        }\n    } catch (e) { domain = \"\"; }\n}\nvar url = \"\";\nif (/^https?:\\/\\/[^\\/]+\\/g\\/\\d+\\//i.test(base)) {\n    url = base.replace(/\\/?$/, \"/\");\n} else {\n    var gM = raw.match(/gallery_top[\\s\\S]*?href=\"\\/g\\/(\\d+)\\//i) || base.match(/\\/g\\/(\\d+)\\//) || raw.match(/href=\"\\/g\\/(\\d+)\\//i);\n    if (gM && domain) {\n        url = domain + \"/g/\" + gM[1] + \"/\";\n    } else if (/^https?:\\/\\//i.test(base)) {\n        url = base;\n    }\n}\nvar title = \"\";\nvar seg = raw.match(/gallery_top[\\s\\S]*?<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);\nif (seg) { title = seg[1].replace(/<[^>]+>/g, \"\").replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\"); }\nif (!title) {\n    var tM = raw.match(/<title>([\\s\\S]*?)<\\/title>/i);\n    if (tM) { title = tM[1].replace(/<[^>]+>/g, \"\").replace(/&raquo;/g, \" \").replace(/&nbsp;/g, \" \").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\").replace(/\\s+nhentai\\s*$/i, \"\"); }\n}\nif (!title) { title = \"全一話\"; }\nif (url) { list.push({title: title, url: url + (url.indexOf(\"?\") >= 0 ? \"&\" : \"?\") + \"page=1\"}); }\nresult = list;\nresult;\n</js>",
    "chapterName": "title",
    "chapterUrl": "url"
   },
   "searchUrl": "https://nhentai.xxx/search/?key={{key}}&page={{page}}",
   "weight": 0,
-  "bookSourceComment": "Dialen v3-20261129：nhentai.xxx 镜像版。v3 改动——①目录 chapterList 按绅士漫画新定版的 <js> 构造重写（v2 的 JS 在 Node 模拟能跑出 1 章、真机目录却为空，疑红笺 JS 上下文绑定差异）：纯正则扫详情页 HTML、domain 从 baseUrl 提取并带 source.getBookSourceUrl() try/catch 兜底、章节 url 优先取 baseUrl 本身、baseUrl 异常时从页面 /g/<id>/ 链接重建，标题取 .gallery_top .info 首个 h1、回退 <title>、再回退「全一話」，恒出 1 章；tocUrl=baseUrl 照绅士定版。②发现补真实分类（站内实测各 25 条/页、分页不重叠）：最新更新 / 中文（/language/chinese/，语言不在 /tag/ 下、/tag/chinese/ 是 404）/ 翻译 / 全彩。沿用 v2：搜索参数 key、bookSourceGroup=漫画。正文取详情页 #thumbs_append 缩略图，静态页仅含前 10 页，其余靠站方会话绑定的 POST 加载、规则流不可复刻，长画廊正文暂只有前 10 页。",
+  "bookSourceComment": "Dialen v3.1-章节址去自引用-20261129：v3 真机目录为空，章节址与书籍址完全相同被红笺滤掉（自引用），章节址改为详情址+?page=1（站方详情处理忽略该参数，归一化 diff 与裸址零结构差异、正文提取图数不变），其余不动。v3-20261129：nhentai.xxx 镜像版。v3 改动——①目录 chapterList 按绅士漫画新定版的 <js> 构造重写（v2 的 JS 在 Node 模拟能跑出 1 章、真机目录却为空，疑红笺 JS 上下文绑定差异）：纯正则扫详情页 HTML、domain 从 baseUrl 提取并带 source.getBookSourceUrl() try/catch 兜底、章节 url 优先取 baseUrl 本身、baseUrl 异常时从页面 /g/<id>/ 链接重建，标题取 .gallery_top .info 首个 h1、回退 <title>、再回退「全一話」，恒出 1 章；tocUrl=baseUrl 照绅士定版。②发现补真实分类（站内实测各 25 条/页、分页不重叠）：最新更新 / 中文（/language/chinese/，语言不在 /tag/ 下、/tag/chinese/ 是 404）/ 翻译 / 全彩。沿用 v2：搜索参数 key、bookSourceGroup=漫画。正文取详情页 #thumbs_append 缩略图，静态页仅含前 10 页，其余靠站方会话绑定的 POST 加载、规则流不可复刻，长画廊正文暂只有前 10 页。",
   "bookSourceGroup": "漫画"
  }
 ]

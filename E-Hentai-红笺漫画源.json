@@ -1,6 +1,6 @@
 [
   {
-    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（原名「🎨🚀E-Hentai⚠️看注释」，2023-08 版），Dialen 抽取单源并改名。v3-单章全图-20261129：整本一个章节（章节指向画廊页），正文 <js> 逐页抓全部 viewer 页主图合并为 <img> 列表一次返回，可连续滚动看完（v2 每图一章在红笺阅读器里只能看一页，已弃）。MPV 页游客回 eeenope 不可用，故走逐页抓取路线。表站免登录，沙盒已全链实测（搜索/单章目录/正文图数与 Length 一致）。",
+    "bookSourceComment": "源自 GitHub mumuceo/file01 合集（原名「🎨🚀E-Hentai⚠️看注释」，2023-08 版），Dialen 抽取单源并改名。v3.1-章节址去自引用-20261129：v3 真机目录为空，章节址与书籍址完全相同被红笺滤掉（自引用），改为画廊址+?p=0（EH 分页第 0 页，与裸址同页、viewer 链接集实测一致），其余不动。v3-单章全图：整本一个章节（章节指向画廊页），正文 <js> 逐页抓全部 viewer 页主图合并为 <img> 列表一次返回，可连续滚动看完（v2 每图一章在红笺阅读器里只能看一页，已弃）。MPV 页游客回 eeenope 不可用，故走逐页抓取路线。表站免登录，沙盒已全链实测（搜索/单章目录/正文图数与 Length 一致）。",
     "bookSourceGroup": "🔞名站,自制,🎨",
     "bookSourceName": "E-Hentai",
     "bookSourceType": 2,
@@ -11,7 +11,7 @@
     "enabledExplore": true,
     "exploreUrl": "[{'title':'首页','url':'/','style':{layout_flexGrow:1,layout_flexBasisPercent:0.4}},\n{'title':'流行','url':'/popular','style':{layout_flexGrow:1,layout_flexBasisPercent:0.4}},\n{'title':'总排行','url':'/toplist.php?tl=11&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'上年排行','url':'/toplist.php?tl=12&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'上月排行','url':'/toplist.php?tl=13&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}},\n{'title':'昨日排行','url':'/toplist.php?tl=15&p={{page}}','style':{layout_flexGrow:1,layout_flexBasisPercent:1}}]",
     "header": "",
-    "lastUpdateTime": 1795930800278,
+    "lastUpdateTime": 1795933438746,
     "loginUrl": "",
     "respondTime": 180000,
     "ruleBookInfo": {
@@ -45,7 +45,7 @@
       "wordCount": ".gl4c@div.1@text"
     },
     "ruleToc": {
-      "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar title = \"\";\nvar tM = raw.match(/<h1 id=\"gn\">([\\s\\S]*?)<\\/h1>/i);\nif (tM) title = tM[1].replace(/<[^>]+>/g, \"\").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\nif (!title) title = \"全一话\";\nvar gurl = \"\";\nvar bM = String(baseUrl || \"\").match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\nif (bM) gurl = bM[0];\nif (!gurl && typeof book !== \"undefined\" && book && book.bookUrl) {\n    var kM = String(book.bookUrl).match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\n    if (kM) gurl = kM[0];\n}\nif (!gurl) {\n    var vM = raw.match(/\\/s\\/[0-9a-f]+\\/(\\d+)-\\d+/i);\n    if (vM) {\n        var pM = raw.match(new RegExp(\"href=\\\"(https://e-hentai\\\\.org/g/\" + vM[1] + \"/[0-9a-f]+/)\\\"\", \"i\"));\n        if (pM) gurl = pM[1];\n    }\n}\nif (gurl) list.push({title: title, url: gurl});\nresult = list;\nresult;\n</js>",
+      "chapterList": "<js>\nvar list = [];\nvar raw = String(result || src || \"\");\nvar title = \"\";\nvar tM = raw.match(/<h1 id=\"gn\">([\\s\\S]*?)<\\/h1>/i);\nif (tM) title = tM[1].replace(/<[^>]+>/g, \"\").replace(/\\s+/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\nif (!title) title = \"全一话\";\nvar gurl = \"\";\nvar bM = String(baseUrl || \"\").match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\nif (bM) gurl = bM[0];\nif (!gurl && typeof book !== \"undefined\" && book && book.bookUrl) {\n    var kM = String(book.bookUrl).match(/https:\\/\\/e-hentai\\.org\\/g\\/\\d+\\/[0-9a-f]+\\//i);\n    if (kM) gurl = kM[0];\n}\nif (!gurl) {\n    var vM = raw.match(/\\/s\\/[0-9a-f]+\\/(\\d+)-\\d+/i);\n    if (vM) {\n        var pM = raw.match(new RegExp(\"href=\\\"(https://e-hentai\\\\.org/g/\" + vM[1] + \"/[0-9a-f]+/)\\\"\", \"i\"));\n        if (pM) gurl = pM[1];\n    }\n}\nif (gurl) list.push({title: title, url: gurl + \"?p=0\"});\nresult = list;\nresult;\n</js>",
       "chapterName": "title",
       "chapterUrl": "url",
       "nextTocUrl": ""
